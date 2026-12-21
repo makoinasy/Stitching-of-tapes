@@ -14,7 +14,7 @@
     padding: 20px;
     color: #2c3e50;
   }
-  .container { max-width: 1200px; margin: 0 auto; }
+  .container { max-width: 1250px; margin: 0 auto; }
   h1 { font-size: 22px; margin-bottom: 4px; }
   .subtitle { color: #7f8c8d; font-size: 14px; margin-bottom: 20px; }
 
@@ -99,7 +99,7 @@
 
   .empty { text-align: center; color: #bdc3c7; padding: 30px; font-size: 14px; }
 
-  .top-actions { display: flex; gap: 10px; justify-content: flex-end; margin-bottom: 10px; }
+  .top-actions { display: flex; gap: 10px; justify-content: flex-end; margin-bottom: 10px; align-items: center; }
 
   .hint { font-size: 12px; color: #95a5a6; margin-top: 6px; }
   .muted { color: #95a5a6; }
@@ -140,6 +140,22 @@
   .qty-list { display: flex; flex-direction: column; gap: 2px; font-size: 13px; }
   .addr { font-size: 12px; color: #7f8c8d; margin-top: 2px; }
 
+  .breakdown {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    align-items: center;
+    font-size: 12px;
+    margin-top: 4px;
+  }
+  .breakdown-line {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+  }
+  .breakdown-line .num { font-weight: 600; }
+
   .edit-row td { background: #fefbf3; }
   .edit-row input, .edit-row textarea {
     width: 100%;
@@ -167,18 +183,49 @@
 
   .color-stats {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
     gap: 10px;
   }
   .color-stat {
     display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    padding: 8px 12px;
+    flex-direction: column;
+    gap: 6px;
+    padding: 10px 14px;
     background: #f8fafc;
     border-radius: 6px;
     font-size: 13px;
+  }
+  .color-stat-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+    color: #2c3e50;
+  }
+  .color-stat-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 12px;
+    color: #555;
+  }
+  .color-stat-row .val { font-weight: 600; color: #2c3e50; }
+
+  .week-table th, .week-table td { text-align: center; font-size: 13px; }
+  .week-table th:first-child, .week-table td:first-child { text-align: left; }
+  .week-table .week-num { font-weight: 700; color: #2c3e50; }
+  .week-table .val-main { font-weight: 700; color: #2c3e50; }
+  .week-current td { background: #eef4fb; }
+  .week-badge {
+    display: inline-block;
+    padding: 1px 6px;
+    border-radius: 8px;
+    font-size: 10px;
+    font-weight: 600;
+    background: #4a90e2;
+    color: #fff;
+    margin-left: 6px;
+    vertical-align: middle;
   }
 
   .status-bar {
@@ -191,7 +238,6 @@
   .status-err { background: #fdecea; color: #c0392b; border: 1px solid #f5c6cb; }
   .status-load { background: #eef4fb; color: #2c5fa8; border: 1px solid #c5d9f1; }
 
-  /* Экран входа */
   .login-screen {
     position: fixed;
     inset: 0;
@@ -235,6 +281,78 @@
   }
   .header-bar .subtitle { margin-bottom: 0; }
 
+  .speed-cell { font-size: 13px; text-align: center; }
+  .speed-val { font-weight: 700; color: #2c3e50; font-size: 15px; }
+  .speed-sub { font-size: 11px; color: #95a5a6; }
+
+  .tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    border-bottom: 1px solid #e0e6ed;
+    margin-bottom: 20px;
+  }
+  .tab-btn {
+    padding: 10px 16px;
+    border: none;
+    background: transparent;
+    font-size: 14px;
+    color: #555;
+    cursor: pointer;
+    border-radius: 8px 8px 0 0;
+    font-family: inherit;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+  }
+  .tab-btn:hover { background: #eef4fb; }
+  .tab-btn.active {
+    color: #4a90e2;
+    border-bottom-color: #4a90e2;
+    background: #fff;
+    font-weight: 600;
+  }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  /* Фильтр по дате в журнале */
+  .filter-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: flex-end;
+    margin-bottom: 14px;
+    padding: 12px;
+    background: #f8fafc;
+    border-radius: 8px;
+  }
+  .filter-row label {
+    display: flex;
+    flex-direction: column;
+    font-size: 12px;
+    color: #555;
+  }
+  .filter-row input[type="date"] {
+    margin-top: 4px;
+    padding: 6px 8px;
+    font-size: 13px;
+  }
+  .filter-row .filter-actions {
+    display: flex;
+    gap: 8px;
+    margin-left: auto;
+  }
+  .filter-info {
+    font-size: 13px;
+    color: #555;
+    margin-bottom: 10px;
+    padding: 8px 12px;
+    background: #eef4fb;
+    border-radius: 6px;
+    border: 1px solid #c5d9f1;
+    display: none;
+  }
+  .filter-info.visible { display: block; }
+
   @media (max-width: 900px) {
     th:nth-child(6), td:nth-child(6) { display: none; }
   }
@@ -268,163 +386,221 @@
 
   <div id="statusBar" class="status-bar status-load">Подключение к облачной базе…</div>
 
-  <!-- База швей -->
-  <div class="card">
-    <h2>👥 База швей</h2>
-    <form id="seamstressForm">
-      <div class="form-row">
-        <label>ФИО
-          <input type="text" id="sFio" placeholder="Иванова Анна Петровна" required>
-        </label>
-        <label>Телефон
-          <input type="text" id="sPhone" placeholder="+7 900 123-45-67">
-        </label>
-        <label>Адрес
-          <input type="text" id="sAddress" placeholder="г. Москва, ул. Ленина, 1">
-        </label>
-        <label>Примечание
-          <input type="text" id="sNote" placeholder="например: работает по вторникам">
-        </label>
-      </div>
-      <button type="submit" class="btn-primary">Добавить швею</button>
-    </form>
-
-    <table id="seamstressTable" style="margin-top:16px;">
-      <thead>
-        <tr>
-          <th>ФИО</th><th>Телефон</th><th>Адрес</th><th>Примечание</th><th></th>
-        </tr>
-      </thead>
-      <tbody></tbody>
-    </table>
-    <div class="empty" id="seamstressEmpty">Пока нет швей — добавь первую выше ☝️</div>
+  <!-- Вкладки -->
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="tab-entries">➕ Запись</button>
+    <button class="tab-btn" data-tab="tab-journal">📒 Журнал</button>
+    <button class="tab-btn" data-tab="tab-seamstresses">👥 Швеи</button>
+    <button class="tab-btn" data-tab="tab-calc">🧮 Расчёт</button>
+    <button class="tab-btn" data-tab="tab-weeks">📅 По неделям</button>
+    <button class="tab-btn" data-tab="tab-summary">📊 Остатки по швеям</button>
   </div>
 
-  <!-- Форма добавления записи -->
-  <div class="card">
-    <h2>➕ Добавить запись</h2>
-    <form id="entryForm">
-      <div class="form-row">
-        <label>Дата
-          <input type="date" id="date" required>
-        </label>
-        <label>Швея
-          <select id="seamstress" required>
-            <option value="">— выберите швею —</option>
-          </select>
-        </label>
-        <label>Операция
-          <select id="operation" required>
-            <option value="Привёз">Привёз (катушки)</option>
-            <option value="Забрал">Забрал (петли)</option>
-          </select>
-        </label>
-        <label>Комментарий
-          <input type="text" id="comment" placeholder="остаток 5">
-        </label>
-      </div>
-
-      <div class="color-rows" id="colorRows">
-        <div class="hint" style="margin:0 0 4px;">Укажи количество по каждому цвету (можно несколько сразу):</div>
-        <div class="color-row" data-color="золото">
-          <span class="color-badge color-gold">золото</span>
-          <input type="number" min="0" step="1" placeholder="0" data-qty>
-          <span class="unit">кат.</span>
+  <!-- Вкладка: Добавить запись -->
+  <div class="tab-panel active" id="tab-entries">
+    <div class="card">
+      <h2>➕ Добавить запись</h2>
+      <form id="entryForm">
+        <div class="form-row">
+          <label>Дата
+            <input type="date" id="date" required>
+          </label>
+          <label>Швея
+            <select id="seamstress" required>
+              <option value="">— выберите швею —</option>
+            </select>
+          </label>
+          <label>Операция
+            <select id="operation" required>
+              <option value="Привёз">Привёз (катушки)</option>
+              <option value="Забрал">Забрал (петли)</option>
+            </select>
+          </label>
+          <label>Комментарий
+            <input type="text" id="comment" placeholder="остаток 5">
+          </label>
         </div>
-        <div class="color-row" data-color="серебро">
-          <span class="color-badge color-silver">серебро</span>
-          <input type="number" min="0" step="1" placeholder="0" data-qty>
-          <span class="unit">кат.</span>
+
+        <div class="color-rows" id="colorRows">
+          <div class="hint" style="margin:0 0 4px;">Укажи количество по каждому цвету (можно несколько сразу):</div>
+          <div class="color-row" data-color="золото">
+            <span class="color-badge color-gold">золото</span>
+            <input type="number" min="0" step="1" placeholder="0" data-qty>
+            <span class="unit">кат.</span>
+          </div>
+          <div class="color-row" data-color="серебро">
+            <span class="color-badge color-silver">серебро</span>
+            <input type="number" min="0" step="1" placeholder="0" data-qty>
+            <span class="unit">кат.</span>
+          </div>
+          <div class="color-row" data-color="бронза">
+            <span class="color-badge color-bronze">бронза</span>
+            <input type="number" min="0" step="1" placeholder="0" data-qty>
+            <span class="unit">кат.</span>
+          </div>
         </div>
-        <div class="color-row" data-color="бронза">
-          <span class="color-badge color-bronze">бронза</span>
-          <input type="number" min="0" step="1" placeholder="0" data-qty>
-          <span class="unit">кат.</span>
+
+        <button type="submit" class="btn-primary" id="addEntryBtn" disabled>Добавить запись</button>
+        <div class="hint" id="entryHint"></div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Вкладка: Журнал -->
+  <div class="tab-panel" id="tab-journal">
+    <div class="card">
+      <div class="top-actions">
+        <button class="btn-clear" id="clearAll">Очистить журнал</button>
+      </div>
+      <h2>📒 Журнал операций</h2>
+
+      <!-- Фильтр по дате -->
+      <div class="filter-row">
+        <label>С даты
+          <input type="date" id="filterFrom">
+        </label>
+        <label>По дату
+          <input type="date" id="filterTo">
+        </label>
+        <div class="filter-actions">
+          <button class="btn-primary" id="applyFilterBtn">Применить</button>
+          <button class="btn-cancel" id="resetFilterBtn">Сбросить</button>
+        </div>
+      </div>
+      <div class="filter-info" id="filterInfo"></div>
+
+      <table id="journalTable">
+        <thead>
+          <tr>
+            <th>Дата</th><th>Швея и адрес</th><th>Операция</th><th>Цвета и кол-во</th>
+            <th>Комментарий</th><th></th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+      <div class="empty" id="emptyMsg">Пока нет записей — добавь первую на вкладке «Запись» ☝️</div>
+    </div>
+  </div>
+
+  <!-- Вкладка: База швей -->
+  <div class="tab-panel" id="tab-seamstresses">
+    <div class="card">
+      <h2>👥 База швей</h2>
+      <form id="seamstressForm">
+        <div class="form-row">
+          <label>ФИО
+            <input type="text" id="sFio" placeholder="Иванова Анна Петровна" required>
+          </label>
+          <label>Телефон
+            <input type="text" id="sPhone" placeholder="+7 900 123-45-67">
+          </label>
+          <label>Адрес
+            <input type="text" id="sAddress" placeholder="г. Москва, ул. Ленина, 1">
+          </label>
+          <label>Примечание
+            <input type="text" id="sNote" placeholder="например: работает по вторникам">
+          </label>
+        </div>
+        <button type="submit" class="btn-primary">Добавить швею</button>
+      </form>
+
+      <table id="seamstressTable" style="margin-top:16px;">
+        <thead>
+          <tr>
+            <th>ФИО</th><th>Телефон</th><th>Адрес</th><th>Примечание</th><th></th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+      <div class="empty" id="seamstressEmpty">Пока нет швей — добавь первую выше ☝️</div>
+    </div>
+  </div>
+
+  <!-- Вкладка: Расчёт -->
+  <div class="tab-panel" id="tab-calc">
+    <div class="card">
+      <h2>🧮 Расчёт лент и остатков</h2>
+      <div class="calc-grid">
+        <div class="calc-card">
+          <div class="label">Катушек привезено</div>
+          <div class="value" id="totalIn">0</div>
+          <div class="sub">всего</div>
+        </div>
+        <div class="calc-card">
+          <div class="label">Катушек у швей</div>
+          <div class="value" id="totalRest">0</div>
+          <div class="sub">ещё не вернулись</div>
+        </div>
+        <div class="calc-card">
+          <div class="label">Лент получено</div>
+          <div class="value" id="totalOut">0</div>
+          <div class="sub">петель по 90 см</div>
+        </div>
+        <div class="calc-card">
+          <div class="label">Лент ещё получим</div>
+          <div class="value" id="totalExpected">0</div>
+          <div class="sub">из катушек у швей</div>
         </div>
       </div>
 
-      <button type="submit" class="btn-primary" id="addEntryBtn" disabled>Добавить запись</button>
-      <div class="hint" id="entryHint"></div>
-    </form>
+      <h3 style="font-size:14px; margin:16px 0 8px; color:#555;">По цветам (остаток катушек и ожидаемые ленты)</h3>
+      <div class="color-stats" id="colorStats"></div>
+      <div class="hint">1 катушка = 100 ярдов ≈ 91,44 м. 1 лента = 90 см ≈ 0,9 м. Из 1 катушки ≈ 101 лента (с учётом потерь — см. настройку ниже).</div>
+
+      <div class="form-row" style="margin-top:12px;">
+        <label>Длина катушки, ярдов
+          <input type="number" id="setYards" min="1" step="1" value="100">
+        </label>
+        <label>Длина ленты, см
+          <input type="number" id="setCm" min="1" step="1" value="90">
+        </label>
+        <label>Коэф. потерь (0–1)
+          <input type="number" id="setLoss" min="0" max="1" step="0.01" value="0.05">
+        </label>
+      </div>
+      <div class="hint" id="calcHint"></div>
+    </div>
   </div>
 
-  <!-- Калькулятор -->
-  <div class="card">
-    <h2>🧮 Расчёт лент и остатков</h2>
-    <div class="calc-grid">
-      <div class="calc-card">
-        <div class="label">Катушек привезено</div>
-        <div class="value" id="totalIn">0</div>
-        <div class="sub">всего</div>
-      </div>
-      <div class="calc-card">
-        <div class="label">Катушек у швей</div>
-        <div class="value" id="totalRest">0</div>
-        <div class="sub">ещё не вернулись</div>
-      </div>
-      <div class="calc-card">
-        <div class="label">Лент получено</div>
-        <div class="value" id="totalOut">0</div>
-        <div class="sub">петель по 90 см</div>
-      </div>
-      <div class="calc-card">
-        <div class="label">Лент ещё получим</div>
-        <div class="value" id="totalExpected">0</div>
-        <div class="sub">из катушек у швей</div>
-      </div>
+  <!-- Вкладка: По неделям -->
+  <div class="tab-panel" id="tab-weeks">
+    <div class="card">
+      <h2>📅 Ленты по неделям (только «Забрал»)</h2>
+      <div class="hint" style="margin-bottom:10px;" id="weekOriginHint"></div>
+      <table class="week-table" id="weekTable">
+        <thead>
+          <tr>
+            <th>Неделя</th>
+            <th>Период</th>
+            <th>Лент забрано</th>
+            <th>По цветам</th>
+            <th>Швей сдавало</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+      <div class="empty" id="weekEmpty">Нет данных «Забрал» — добавь первую операцию на вкладке «Запись» ☝️</div>
     </div>
-
-    <h3 style="font-size:14px; margin:16px 0 8px; color:#555;">По цветам (остаток у швей)</h3>
-    <div class="color-stats" id="colorStats"></div>
-    <div class="hint">1 катушка = 100 ярдов ≈ 91,44 м. 1 лента = 90 см ≈ 0,9 м. Из 1 катушки ≈ 101 лента (с учётом потерь — см. настройку ниже).</div>
-
-    <div class="form-row" style="margin-top:12px;">
-      <label>Длина катушки, ярдов
-        <input type="number" id="setYards" min="1" step="1" value="100">
-      </label>
-      <label>Длина ленты, см
-        <input type="number" id="setCm" min="1" step="1" value="90">
-      </label>
-      <label>Коэф. потерь (0–1)
-        <input type="number" id="setLoss" min="0" max="1" step="0.01" value="0.05">
-      </label>
-    </div>
-    <div class="hint" id="calcHint"></div>
   </div>
 
-  <!-- Сводка -->
-  <div class="card summary">
-    <h2>📊 Остатки по швеям</h2>
-    <table id="summaryTable">
-      <thead>
-        <tr>
-          <th>Швея</th>
-          <th>Привезено катушек</th>
-          <th>Забрано лент</th>
-          <th>Остаток катушек</th>
-          <th>Ожидаем лент</th>
-        </tr>
-      </thead>
-      <tbody></tbody>
-    </table>
-  </div>
-
-  <!-- Журнал -->
-  <div class="card">
-    <div class="top-actions">
-      <button class="btn-clear" id="clearAll">Очистить журнал</button>
+  <!-- Вкладка: Остатки по швеям -->
+  <div class="tab-panel" id="tab-summary">
+    <div class="card summary">
+      <h2>📊 Остатки по швеям</h2>
+      <table id="summaryTable">
+        <thead>
+          <tr>
+            <th>Швея</th>
+            <th>Привезено катушек<br><span style="font-weight:400; font-size:11px; color:#95a5a6;">с разбивкой по цветам</span></th>
+            <th>Забрано лент<br><span style="font-weight:400; font-size:11px; color:#95a5a6;">с разбивкой по цветам</span></th>
+            <th>Остаток катушек<br><span style="font-weight:400; font-size:11px; color:#95a5a6;">с разбивкой по цветам</span></th>
+            <th>Ожидаем лент<br><span style="font-weight:400; font-size:11px; color:#95a5a6;">с разбивкой по цветам</span></th>
+            <th>Лент за последнюю неделю<br><span style="font-weight:400; font-size:11px; color:#95a5a6;">только «Забрал»</span></th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
     </div>
-    <h2>📒 Журнал операций</h2>
-    <table id="journalTable">
-      <thead>
-        <tr>
-          <th>Дата</th><th>Швея и адрес</th><th>Операция</th><th>Цвета и кол-во</th>
-          <th>Комментарий</th><th></th>
-        </tr>
-      </thead>
-      <tbody></tbody>
-    </table>
-    <div class="empty" id="emptyMsg">Пока нет записей — добавь первую выше ☝️</div>
   </div>
 </div>
 
@@ -434,10 +610,7 @@
 // ============================================================
 const SUPABASE_URL = 'https://zohyekrdocazohzwqqaq.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_PuUJrdFXeAA5R_hdYvCu4w_HBNIZhSD';
-
-// Пароль для входа. Поменяйте на свой!
-const APP_PASSWORD = 'лента2026';
-
+const APP_PASSWORD = 'лента2026'; // Поменяйте на свой!
 // ============================================================
 
 const COLORS = ['золото', 'серебро', 'бронза'];
@@ -451,19 +624,27 @@ let settings = { yards: 100, cm: 90, loss: 0.05 };
 let editingId = null;
 let isReady = false;
 
+// Фильтр журнала по дате
+let journalFilterFrom = '';
+let journalFilterTo = '';
+
+// ---------- Вкладки ----------
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById(btn.dataset.tab).classList.add('active');
+  });
+});
+
 // ---------- Авторизация ----------
 function checkAuth() {
-  try {
-    return sessionStorage.getItem(AUTH_KEY) === '1';
-  } catch (e) { return false; }
+  try { return sessionStorage.getItem(AUTH_KEY) === '1'; } catch (e) { return false; }
 }
 function setAuth(ok) {
-  try {
-    if (ok) sessionStorage.setItem(AUTH_KEY, '1');
-    else sessionStorage.removeItem(AUTH_KEY);
-  } catch (e) {}
+  try { if (ok) sessionStorage.setItem(AUTH_KEY, '1'); else sessionStorage.removeItem(AUTH_KEY); } catch (e) {}
 }
-
 function showLogin() {
   document.getElementById('loginScreen').style.display = 'flex';
   document.getElementById('appContainer').classList.add('app-hidden');
@@ -473,27 +654,16 @@ function showApp() {
   document.getElementById('appContainer').classList.remove('app-hidden');
   initApp();
 }
-
 document.getElementById('loginBtn').addEventListener('click', () => {
   const inp = document.getElementById('loginPassword');
   const err = document.getElementById('loginError');
-  if (inp.value === APP_PASSWORD) {
-    setAuth(true);
-    showApp();
-  } else {
-    err.textContent = 'Неверный пароль';
-    inp.value = '';
-    inp.focus();
-  }
+  if (inp.value === APP_PASSWORD) { setAuth(true); showApp(); }
+  else { err.textContent = 'Неверный пароль'; inp.value = ''; inp.focus(); }
 });
 document.getElementById('loginPassword').addEventListener('keydown', e => {
   if (e.key === 'Enter') document.getElementById('loginBtn').click();
 });
-
-document.getElementById('logoutBtn').addEventListener('click', () => {
-  setAuth(false);
-  location.reload();
-});
+document.getElementById('logoutBtn').addEventListener('click', () => { setAuth(false); location.reload(); });
 
 // ---------- Утилиты ----------
 function formatDate(iso) {
@@ -523,12 +693,52 @@ function colorLabel(color) {
   if (c.includes('бронз')) return 'бронза';
   return color || '—';
 }
-
 function seamstressOptionLabel(s) {
   const parts = [s.fio];
   if (s.phone) parts.push(s.phone);
   if (s.address) parts.push(s.address);
   return parts.join(' — ');
+}
+
+// ---------- Даты и недели ----------
+function parseIsoDate(iso) {
+  const [y, m, d] = iso.split('-').map(Number);
+  return new Date(y, m - 1, d);
+}
+function isoFromDate(date) {
+  const y = date.getFullYear();
+  const m = String(date.getMonth() + 1).padStart(2, '0');
+  const d = String(date.getDate()).padStart(2, '0');
+  return `${y}-${m}-${d}`;
+}
+function addDays(date, n) {
+  const r = new Date(date);
+  r.setDate(r.getDate() + n);
+  return r;
+}
+function daysBetween(a, b) {
+  const ms = b.getTime() - a.getTime();
+  return Math.floor(ms / (24 * 3600 * 1000));
+}
+function shortDate(date) {
+  const d = String(date.getDate()).padStart(2, '0');
+  const m = String(date.getMonth() + 1).padStart(2, '0');
+  const y = String(date.getFullYear()).slice(2);
+  return `${d}.${m}.${y}`;
+}
+
+function getWeekOrigin() {
+  if (entries.length === 0) return null;
+  let minIso = entries[0].date;
+  for (const e of entries) {
+    if (e.date && e.date < minIso) minIso = e.date;
+  }
+  return parseIsoDate(minIso);
+}
+function weekIndexForDate(date, origin) {
+  const days = daysBetween(origin, date);
+  if (days < 0) return null;
+  return Math.floor(days / 7);
 }
 
 // ---------- Настройки ----------
@@ -562,9 +772,7 @@ function entryItems(e) {
   if (Array.isArray(e.items)) return e.items.filter(it => it && it.qty > 0);
   return [];
 }
-function entryTotalQty(e) {
-  return entryItems(e).reduce((s, it) => s + it.qty, 0);
-}
+function entryTotalQty(e) { return entryItems(e).reduce((s, it) => s + it.qty, 0); }
 
 // ---------- Загрузка данных ----------
 async function loadAll() {
@@ -592,16 +800,11 @@ function renderSeamstresses() {
   const tbody = document.querySelector('#seamstressTable tbody');
   const empty = document.getElementById('seamstressEmpty');
   tbody.innerHTML = '';
-
-  if (seamstresses.length === 0) {
-    empty.style.display = 'block';
-    return;
-  }
+  if (seamstresses.length === 0) { empty.style.display = 'block'; return; }
   empty.style.display = 'none';
 
   seamstresses.forEach(s => {
     const tr = document.createElement('tr');
-
     if (editingId === s.id) {
       tr.className = 'edit-row';
       tr.innerHTML = `
@@ -609,12 +812,10 @@ function renderSeamstresses() {
         <td><input type="text" data-field="phone" value="${escapeHtml(s.phone || '')}" placeholder="Телефон"></td>
         <td><input type="text" data-field="address" value="${escapeHtml(s.address || '')}" placeholder="Адрес"></td>
         <td><textarea data-field="note" placeholder="Примечание">${escapeHtml(s.note || '')}</textarea></td>
-        <td>
-          <div class="actions">
-            <button class="btn-save" data-action="save" data-id="${s.id}">Сохранить</button>
-            <button class="btn-cancel" data-action="cancel">Отмена</button>
-          </div>
-        </td>
+        <td><div class="actions">
+          <button class="btn-save" data-action="save" data-id="${s.id}">Сохранить</button>
+          <button class="btn-cancel" data-action="cancel">Отмена</button>
+        </div></td>
       `;
     } else {
       tr.innerHTML = `
@@ -622,12 +823,10 @@ function renderSeamstresses() {
         <td>${s.phone ? escapeHtml(s.phone) : '<span class="muted">—</span>'}</td>
         <td>${s.address ? escapeHtml(s.address) : '<span class="muted">—</span>'}</td>
         <td>${s.note ? escapeHtml(s.note) : '<span class="muted">—</span>'}</td>
-        <td>
-          <div class="actions">
-            <button class="btn-edit" data-action="edit" data-id="${s.id}" title="Редактировать">✎</button>
-            <button class="btn-del" data-action="delete" data-id="${s.id}" title="Удалить">✕</button>
-          </div>
-        </td>
+        <td><div class="actions">
+          <button class="btn-edit" data-action="edit" data-id="${s.id}" title="Редактировать">✎</button>
+          <button class="btn-del" data-action="delete" data-id="${s.id}" title="Удалить">✕</button>
+        </div></td>
       `;
     }
     tbody.appendChild(tr);
@@ -648,9 +847,7 @@ function renderSeamstresses() {
       const s = findSeamstressById(id);
       if (!s) return;
       const hasEntries = entries.some(e => e.seamstress_id === id);
-      if (hasEntries) {
-        if (!confirm(`У швеи "${s.fio}" есть записи в журнале. Удалить её из базы? Записи останутся.`)) return;
-      }
+      if (hasEntries && !confirm(`У швеи "${s.fio}" есть записи в журнале. Удалить её из базы? Записи останутся.`)) return;
       const { error } = await supabaseClient.from('seamstresses').delete().eq('id', id);
       if (error) { alert('Ошибка удаления: ' + error.message); return; }
       seamstresses = seamstresses.filter(x => x.id !== id);
@@ -664,24 +861,19 @@ function renderSeamstresses() {
       const id = btn.dataset.id;
       const s = findSeamstressById(id);
       if (!s) return;
-
       const row = btn.closest('tr');
       const newFio = row.querySelector('[data-field="fio"]').value.trim();
       const newPhone = row.querySelector('[data-field="phone"]').value.trim();
       const newAddress = row.querySelector('[data-field="address"]').value.trim();
       const newNote = row.querySelector('[data-field="note"]').value.trim();
-
       if (!newFio) { alert('ФИО не может быть пустым.'); return; }
       if (seamstresses.some(x => x.id !== id && normalize(x.fio) === normalize(newFio))) {
-        alert(`Швея "${newFio}" уже есть в базе.`);
-        return;
+        alert(`Швея "${newFio}" уже есть в базе.`); return;
       }
-
       const { error } = await supabaseClient.from('seamstresses')
         .update({ fio: newFio, phone: newPhone, address: newAddress, note: newNote })
         .eq('id', id);
       if (error) { alert('Ошибка сохранения: ' + error.message); return; }
-
       s.fio = newFio; s.phone = newPhone; s.address = newAddress; s.note = newNote;
       editingId = null;
       renderAll();
@@ -689,10 +881,7 @@ function renderSeamstresses() {
   });
 
   tbody.querySelectorAll('[data-action="cancel"]').forEach(btn => {
-    btn.addEventListener('click', () => {
-      editingId = null;
-      renderSeamstresses();
-    });
+    btn.addEventListener('click', () => { editingId = null; renderSeamstresses(); });
   });
 
   if (editingId) {
@@ -704,9 +893,7 @@ function renderSeamstresses() {
           const saveBtn = row.querySelector('[data-action="save"]');
           if (saveBtn) saveBtn.click();
         } else if (e.key === 'Escape') {
-          e.preventDefault();
-          editingId = null;
-          renderSeamstresses();
+          e.preventDefault(); editingId = null; renderSeamstresses();
         }
       });
     }
@@ -735,11 +922,44 @@ function updateAddButtonState() {
   if (!isReady) { btn.disabled = true; hint.textContent = 'Ожидание загрузки данных…'; return; }
   if (seamstresses.length === 0) {
     btn.disabled = true;
-    hint.textContent = 'Сначала добавь хотя бы одну швею в базу (блок выше).';
+    hint.textContent = 'Сначала добавь хотя бы одну швею в базу (вкладка «Швеи»).';
     return;
   }
   hint.textContent = '';
   btn.disabled = !sel.value;
+}
+
+// ---------- Фильтр журнала по дате ----------
+function getFilteredJournalEntries() {
+  return entries.filter(e => {
+    if (journalFilterFrom && e.date < journalFilterFrom) return false;
+    if (journalFilterTo && e.date > journalFilterTo) return false;
+    return true;
+  });
+}
+
+function updateJournalFilterInfo(filtered) {
+  const info = document.getElementById('filterInfo');
+  const hasFilter = !!(journalFilterFrom || journalFilterTo);
+  if (!hasFilter) {
+    info.classList.remove('visible');
+    info.textContent = '';
+    return;
+  }
+  let period = '';
+  if (journalFilterFrom && journalFilterTo) period = `с ${formatDate(journalFilterFrom)} по ${formatDate(journalFilterTo)}`;
+  else if (journalFilterFrom) period = `с ${formatDate(journalFilterFrom)}`;
+  else if (journalFilterTo) period = `по ${formatDate(journalFilterTo)}`;
+
+  const totalLents = filtered
+    .filter(e => e.operation === 'Забрал')
+    .reduce((s, e) => s + entryTotalQty(e), 0);
+  const totalCats = filtered
+    .filter(e => e.operation === 'Привёз')
+    .reduce((s, e) => s + entryTotalQty(e), 0);
+
+  info.textContent = `Фильтр: ${period}. Найдено записей: ${filtered.length}. Забрано лент: ${totalLents}. Привезено катушек: ${totalCats}.`;
+  info.classList.add('visible');
 }
 
 // ---------- Журнал ----------
@@ -748,13 +968,21 @@ function renderJournal() {
   const empty = document.getElementById('emptyMsg');
   tbody.innerHTML = '';
 
-  if (entries.length === 0) {
+  const filtered = getFilteredJournalEntries();
+  updateJournalFilterInfo(filtered);
+
+  if (filtered.length === 0) {
     empty.style.display = 'block';
+    if (entries.length === 0) {
+      empty.textContent = 'Пока нет записей — добавь первую на вкладке «Запись» ☝️';
+    } else {
+      empty.textContent = 'По выбранному периоду записей нет. Попробуй изменить фильтр или сбросить его.';
+    }
     return;
   }
   empty.style.display = 'none';
 
-  entries.forEach(e => {
+  filtered.forEach(e => {
     const s = findSeamstressById(e.seamstress_id);
     const fio = s ? s.fio : (e.seamstress_name || '— удалена —');
     const address = s ? (s.address || '') : (e.seamstress_address || '');
@@ -797,6 +1025,24 @@ function renderJournal() {
   });
 }
 
+// Кнопки фильтра
+document.getElementById('applyFilterBtn').addEventListener('click', () => {
+  journalFilterFrom = document.getElementById('filterFrom').value || '';
+  journalFilterTo = document.getElementById('filterTo').value || '';
+  if (journalFilterFrom && journalFilterTo && journalFilterFrom > journalFilterTo) {
+    alert('Дата «С даты» не может быть позже «По дату».');
+    return;
+  }
+  renderJournal();
+});
+document.getElementById('resetFilterBtn').addEventListener('click', () => {
+  journalFilterFrom = '';
+  journalFilterTo = '';
+  document.getElementById('filterFrom').value = '';
+  document.getElementById('filterTo').value = '';
+  renderJournal();
+});
+
 // ---------- Калькулятор ----------
 function renderCalculator() {
   let totalIn = 0, totalOutLents = 0;
@@ -827,11 +1073,16 @@ function renderCalculator() {
     const inC = stats[c].in;
     const outL = stats[c].out;
     const restC = Math.max(0, inC - outL / lpc);
+    const expL = calcLents(restC);
     const div = document.createElement('div');
     div.className = 'color-stat';
     div.innerHTML = `
-      <span class="color-badge ${colorClass(c)}">${c}</span>
-      <span>${inC} кат. → ${Math.round(restC * 100) / 100} ост.</span>
+      <div class="color-stat-head">
+        <span class="color-badge ${colorClass(c)}">${c}</span>
+      </div>
+      <div class="color-stat-row"><span>Привезено катушек</span><span class="val">${inC}</span></div>
+      <div class="color-stat-row"><span>Остаток катушек у швей</span><span class="val">${Math.round(restC * 100) / 100}</span></div>
+      <div class="color-stat-row"><span>Ожидаем лент</span><span class="val">${expL}</span></div>
     `;
     statsEl.appendChild(div);
   });
@@ -842,44 +1093,203 @@ function renderCalculator() {
     `1 лента = ${settings.cm} см; потери ${(settings.loss*100).toFixed(0)}%.`;
 }
 
+// ---------- Недельная статистика ----------
+function getWeeksData() {
+  const origin = getWeekOrigin();
+  if (!origin) return { origin: null, weeks: [], currentWeekIndex: -1 };
+
+  let maxIso = isoFromDate(origin);
+  entries.forEach(e => { if (e.date && e.date > maxIso) maxIso = e.date; });
+  const maxDate = parseIsoDate(maxIso);
+  const maxWeekIdx = weekIndexForDate(maxDate, origin);
+
+  const weeks = [];
+  for (let i = 0; i <= maxWeekIdx; i++) {
+    const start = addDays(origin, i * 7);
+    const end = addDays(start, 6);
+    weeks.push({ index: i, start, end, total: 0, byColor: {}, seamstresses: new Set() });
+  }
+
+  entries.forEach(e => {
+    if (e.operation !== 'Забрал') return;
+    const d = parseIsoDate(e.date);
+    const wi = weekIndexForDate(d, origin);
+    if (wi == null || wi < 0 || wi >= weeks.length) return;
+    const w = weeks[wi];
+    const items = entryItems(e);
+    items.forEach(it => {
+      const c = colorLabel(it.color);
+      w.byColor[c] = (w.byColor[c] || 0) + it.qty;
+      w.total += it.qty;
+    });
+    if (e.seamstress_id) w.seamstresses.add(e.seamstress_id);
+    else if (e.seamstress_name) w.seamstresses.add(e.seamstress_name);
+  });
+
+  const currentWeekIndex = weekIndexForDate(parseIsoDate(new Date().toISOString().slice(0,10)), origin);
+  return { origin, weeks, currentWeekIndex };
+}
+
+function renderWeeks() {
+  const { origin, weeks, currentWeekIndex } = getWeeksData();
+  const tbody = document.querySelector('#weekTable tbody');
+  const empty = document.getElementById('weekEmpty');
+  const hint = document.getElementById('weekOriginHint');
+  tbody.innerHTML = '';
+
+  if (!origin) {
+    empty.style.display = 'block';
+    hint.textContent = '';
+    return;
+  }
+  empty.style.display = 'none';
+  hint.textContent = `Начало отсчёта: ${shortDate(origin)} (неделя, в которую была самая первая операция). Недели считаются подряд по 7 дней.`;
+
+  weeks.forEach(w => {
+    const wNum = w.index + 1;
+    const isCurrent = w.index === currentWeekIndex;
+    const colors = Object.keys(w.byColor).filter(c => w.byColor[c] > 0);
+    const colorsHtml = colors.length > 0
+      ? colors.map(c => `<span class="color-badge ${colorClass(c)}">${escapeHtml(c)}</span> ${w.byColor[c]}`).join(' · ')
+      : '<span class="muted">—</span>';
+
+    const tr = document.createElement('tr');
+    if (isCurrent) tr.className = 'week-current';
+    tr.innerHTML = `
+      <td>
+        <span class="week-num">Неделя ${wNum}</span>
+        ${isCurrent ? '<span class="week-badge">текущая</span>' : ''}
+      </td>
+      <td><div>${shortDate(w.start)} — ${shortDate(w.end)}</div></td>
+      <td class="val-main">${w.total}</td>
+      <td>${colorsHtml}</td>
+      <td>${w.seamstresses.size}</td>
+    `;
+    tbody.appendChild(tr);
+  });
+}
+
 // ---------- Сводка ----------
 function renderSummary() {
   const tbody = document.querySelector('#summaryTable tbody');
   tbody.innerHTML = '';
 
+  const { origin, weeks, currentWeekIndex } = getWeeksData();
+  const lastWeekIdx = (currentWeekIndex >= 0 && currentWeekIndex < weeks.length)
+    ? currentWeekIndex
+    : (weeks.length > 0 ? weeks.length - 1 : -1);
+  const lastWeek = lastWeekIdx >= 0 ? weeks[lastWeekIdx] : null;
+
+  const perSeamstressLastWeek = {};
+  if (lastWeek && origin) {
+    const startIso = isoFromDate(lastWeek.start);
+    const endIso = isoFromDate(lastWeek.end);
+    entries.forEach(e => {
+      if (e.operation !== 'Забрал') return;
+      if (e.date < startIso || e.date > endIso) return;
+      const key = e.seamstress_id || ('__name__' + (e.seamstress_name || ''));
+      perSeamstressLastWeek[key] = (perSeamstressLastWeek[key] || 0) + entryTotalQty(e);
+    });
+  }
+
   const map = {};
-  seamstresses.forEach(s => { map[s.id] = { fio: s.fio, inCats: 0, outLents: 0 }; });
+  const emptyColors = () => { const o = {}; COLORS.forEach(c => o[c] = 0); return o; };
+
+  seamstresses.forEach(s => {
+    map[s.id] = { fio: s.fio, inByColor: emptyColors(), outByColor: emptyColors() };
+  });
 
   entries.forEach(e => {
     const key = e.seamstress_id || ('__deleted__' + (e.seamstress_name || 'unknown'));
     if (!map[key]) {
       const s = findSeamstressById(e.seamstress_id);
-      map[key] = { fio: s ? s.fio : (e.seamstress_name || '— удалена —'), inCats: 0, outLents: 0 };
+      map[key] = {
+        fio: s ? s.fio : (e.seamstress_name || '— удалена —'),
+        inByColor: emptyColors(),
+        outByColor: emptyColors()
+      };
     }
-    const total = entryTotalQty(e);
-    if (e.operation === 'Привёз') map[key].inCats += total;
-    else map[key].outLents += total;
+    const items = entryItems(e);
+    items.forEach(it => {
+      const c = colorLabel(it.color);
+      if (!(c in map[key].inByColor)) map[key].inByColor[c] = 0;
+      if (!(c in map[key].outByColor)) map[key].outByColor[c] = 0;
+      if (e.operation === 'Привёз') map[key].inByColor[c] += it.qty;
+      else map[key].outByColor[c] += it.qty;
+    });
   });
 
   const lpc = lentsPerCatRounded() || 1;
-  const items = Object.values(map).sort((a, b) => a.fio.localeCompare(b.fio, 'ru'));
-
+  const items = Object.entries(map).map(([id, v]) => ({ id, ...v }));
+  items.sort((a, b) => a.fio.localeCompare(b.fio, 'ru'));
   if (items.length === 0) {
-    tbody.innerHTML = '<tr><td colspan="5" class="empty">Нет данных</td></tr>';
+    tbody.innerHTML = '<tr><td colspan="6" class="empty">Нет данных</td></tr>';
     return;
   }
 
+  const allColors = [...new Set([
+    ...COLORS,
+    ...items.flatMap(it => Object.keys(it.inByColor)),
+    ...items.flatMap(it => Object.keys(it.outByColor))
+  ])];
+
+  function breakdownHtml(lines, unit) {
+    if (lines.length === 0) return `<div class="breakdown"><span class="muted">—</span></div>`;
+    return `<div class="breakdown">` + lines.map(x =>
+      `<div class="breakdown-line">
+         <span class="color-badge ${colorClass(x.color)}">${escapeHtml(x.color)}</span>
+         <span class="num">${x.value}${unit ? ' ' + unit : ''}</span>
+       </div>`
+    ).join('') + `</div>`;
+  }
+
   items.forEach(it => {
-    const restCats = Math.max(0, it.inCats - it.outLents / lpc);
-    const expectedLents = calcLents(restCats);
-    const restClass = restCats > 0.01 ? 'rest-pos' : 'rest-zero';
+    const totalIn = allColors.reduce((s, c) => s + (it.inByColor[c] || 0), 0);
+    const totalOut = allColors.reduce((s, c) => s + (it.outByColor[c] || 0), 0);
+    const totalRest = Math.max(0, totalIn - totalOut / lpc);
+    const expectedLents = calcLents(totalRest);
+    const restClass = totalRest > 0.01 ? 'rest-pos' : 'rest-zero';
+
+    const inLines = allColors
+      .map(c => ({ color: c, value: it.inByColor[c] || 0 }))
+      .filter(x => x.value > 0);
+    const outLines = allColors
+      .map(c => ({ color: c, value: it.outByColor[c] || 0 }))
+      .filter(x => x.value > 0);
+    const restLines = allColors
+      .map(c => {
+        const inC = it.inByColor[c] || 0;
+        const outL = it.outByColor[c] || 0;
+        const restC = Math.max(0, inC - outL / lpc);
+        return { color: c, value: Math.round(restC * 100) / 100 };
+      })
+      .filter(x => x.value > 0.005);
+    const expectedLines = allColors
+      .map(c => {
+        const inC = it.inByColor[c] || 0;
+        const outL = it.outByColor[c] || 0;
+        const restC = Math.max(0, inC - outL / lpc);
+        const exp = calcLents(restC);
+        return { color: c, value: exp };
+      })
+      .filter(x => x.value > 0);
+
+    const lastWeekLents = perSeamstressLastWeek[it.id] || 0;
+    const lastWeekHtml = lastWeek
+      ? (lastWeekLents > 0
+          ? `<span class="speed-val">${lastWeekLents}</span> <span class="speed-sub">лент</span>
+             <div class="speed-sub">неделя ${lastWeek.index + 1}</div>`
+          : `<span class="muted">0</span><div class="speed-sub">неделя ${lastWeek.index + 1}</div>`)
+      : '<span class="muted">—</span>';
+
     const tr = document.createElement('tr');
     tr.innerHTML = `
       <td>${escapeHtml(it.fio)}</td>
-      <td>${it.inCats}</td>
-      <td>${it.outLents}</td>
-      <td class="${restClass}">${Math.round(restCats * 100) / 100}</td>
-      <td>${expectedLents}</td>
+      <td>${totalIn}${breakdownHtml(inLines, 'кат.')}</td>
+      <td>${totalOut}${breakdownHtml(outLines, 'лент')}</td>
+      <td class="${restClass}">${Math.round(totalRest * 100) / 100}${breakdownHtml(restLines, 'кат.')}</td>
+      <td>${expectedLents}${breakdownHtml(expectedLines, 'лент')}</td>
+      <td class="speed-cell">${lastWeekHtml}</td>
     `;
     tbody.appendChild(tr);
   });
@@ -891,6 +1301,7 @@ function renderAll() {
   renderSeamstressSelect();
   renderJournal();
   renderCalculator();
+  renderWeeks();
   renderSummary();
 }
 
@@ -904,13 +1315,10 @@ document.getElementById('seamstressForm').addEventListener('submit', async e => 
   const note = document.getElementById('sNote').value.trim();
   if (!fio) return;
   if (seamstresses.some(s => normalize(s.fio) === normalize(fio))) {
-    alert(`Швея "${fio}" уже есть в базе.`);
-    return;
+    alert(`Швея "${fio}" уже есть в базе.`); return;
   }
   const { data, error } = await supabaseClient.from('seamstresses')
-    .insert({ fio, phone, address, note })
-    .select()
-    .single();
+    .insert({ fio, phone, address, note }).select().single();
   if (error) { alert('Ошибка добавления: ' + error.message); return; }
   seamstresses.push(data);
   e.target.reset();
@@ -984,33 +1392,23 @@ function bindSetting(id, key, transform) {
   });
 }
 
-// ---------- Инициализация приложения (после входа) ----------
+// ---------- Инициализация ----------
 let appInitialized = false;
 function initApp() {
   if (appInitialized) return;
   appInitialized = true;
-
   supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-
   document.getElementById('date').value = new Date().toISOString().slice(0, 10);
   document.getElementById('seamstress').addEventListener('change', updateAddButtonState);
-
   loadSettings();
   bindSetting('setYards', 'yards', v => parseFloat(v));
   bindSetting('setCm', 'cm', v => parseFloat(v));
   bindSetting('setLoss', 'loss', v => Math.min(1, Math.max(0, parseFloat(v))));
-
   renderAll();
   loadAll();
 }
 
-// ---------- Старт ----------
-if (checkAuth()) {
-  showApp();
-} else {
-  showLogin();
-  document.getElementById('loginPassword').focus();
-}
+if (checkAuth()) { showApp(); } else { showLogin(); document.getElementById('loginPassword').focus(); }
 </script>
 </body>
 </html>
