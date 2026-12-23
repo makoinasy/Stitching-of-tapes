@@ -372,7 +372,7 @@
     border-radius: 12px;
     padding: 24px;
     width: 100%;
-    max-width: 480px;
+    max-width: 520px;
     box-shadow: 0 8px 30px rgba(0,0,0,0.2);
   }
   .modal-box h3 { margin: 0 0 6px; font-size: 17px; }
@@ -391,7 +391,8 @@
   .adjust-row .color-badge { min-width: 80px; text-align: center; }
   .adjust-row .current { font-size: 12px; color: #555; }
   .adjust-row .current b { color: #2c3e50; font-size: 13px; }
-  .adjust-row input { width: 100px; margin-top: 0; }
+  .adjust-row input { width: 120px; margin-top: 0; }
+  .adjust-row .preview { font-size: 12px; color: #8e44ad; min-width: 120px; }
 
   .modal-actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 16px; }
 
@@ -693,7 +694,6 @@ let isReady = false;
 let journalFilterFrom = '';
 let journalFilterTo = '';
 
-// Состояние модального окна корректировки
 let adjustSeamstressId = null;
 
 // ---------- Вкладки ----------
@@ -841,6 +841,13 @@ function entryItems(e) {
   return [];
 }
 function entryTotalQty(e) { return entryItems(e).reduce((s, it) => s + it.qty, 0); }
+
+// Для корректировок: массив {color, qty} с любым знаком (положительным или отрицательным)
+function entryAdjust(e) {
+  if (Array.isArray(e.adjust)) return e.adjust.filter(it => it && it.color && typeof it.qty === 'number' && it.qty !== 0);
+  return [];
+}
+function entryTotalAdjust(e) { return entryAdjust(e).reduce((s, it) => s + it.qty, 0); }
 
 // ---------- Загрузка данных ----------
 async function loadAll() {
@@ -1061,15 +1068,19 @@ function renderJournal() {
     else if (isAdjust) { opClass = 'op-adjust'; opText = 'Корректировка'; }
     else { opClass = 'op-out'; opText = e.operation; }
 
-    const items = entryItems(e);
+    // Для корректировки используем adjust, для остальных — items
+    const displayItems = isAdjust
+      ? entryAdjust(e).map(it => ({ color: it.color, qty: it.qty }))
+      : entryItems(e).map(it => ({ color: it.color, qty: it.qty }));
 
-    const colorsHtml = items.map(it =>
+    const colorsHtml = displayItems.map(it =>
       `<span class="color-badge ${colorClass(it.color)}">${escapeHtml(colorLabel(it.color))}</span>`
     ).join(' ');
-    const qtyHtml = items.map(it => {
+    const qtyHtml = displayItems.map(it => {
       if (isAdjust) {
         const sign = it.qty > 0 ? '+' : '';
-        return `<div>${sign}${it.qty} кат.</div>`;
+        const val = Math.round(it.qty * 100) / 100;
+        return `<div>${sign}${val} кат.</div>`;
       }
       return `<div>${it.qty} ${e.operation === 'Привёз' ? 'кат.' : 'лент'}</div>`;
     }).join('');
@@ -1127,18 +1138,23 @@ function renderCalculator() {
   COLORS.forEach(c => { stats[c] = { in: 0, out: 0, adjust: 0 }; });
 
   entries.forEach(e => {
-    const items = entryItems(e);
-    items.forEach(it => {
+    if (e.operation === 'Корректировка') {
+      entryAdjust(e).forEach(it => {
+        const c = colorLabel(it.color);
+        if (!stats[c]) stats[c] = { in: 0, out: 0, adjust: 0 };
+        stats[c].adjust += it.qty;
+      });
+      return;
+    }
+    entryItems(e).forEach(it => {
       const c = colorLabel(it.color);
       if (!stats[c]) stats[c] = { in: 0, out: 0, adjust: 0 };
       if (e.operation === 'Привёз') { stats[c].in += it.qty; totalIn += it.qty; }
       else if (e.operation === 'Забрал') { stats[c].out += it.qty; totalOutLents += it.qty; }
-      else if (e.operation === 'Корректировка') { stats[c].adjust += it.qty; }
     });
   });
 
   const lpc = lentsPerCatRounded() || 1;
-  // остаток в катушках с учётом корректировок
   const totalAdjust = COLORS.reduce((s, c) => s + (stats[c].adjust || 0), 0);
   const totalRestCats = Math.max(0, totalIn - totalOutLents / lpc + totalAdjust);
 
@@ -1156,7 +1172,10 @@ function renderCalculator() {
     const restC = Math.max(0, inC - outL / lpc + adj);
     const expL = calcLents(restC);
     let adjNote = '';
-    if (adj !== 0) adjNote = `<div class="color-stat-row" style="color:#8e44ad;"><span>Корректировка</span><span class="val">${adj > 0 ? '+' : ''}${Math.round(adj * 100) / 100}</span></div>`;
+    if (Math.abs(adj) > 0.0001) {
+      const sign = adj > 0 ? '+' : '';
+      adjNote = `<div class="color-stat-row" style="color:#8e44ad;"><span>Корректировка</span><span class="val">${sign}${Math.round(adj * 100) / 100}</span></div>`;
+    }
     const div = document.createElement('div');
     div.className = 'color-stat';
     div.innerHTML = `
@@ -1253,18 +1272,17 @@ function renderWeeks() {
   });
 }
 
-// ---------- Расчёт остатков по швеям (с учётом корректировок) ----------
+// ---------- Данные сводки с учётом корректировок ----------
 function getSummaryData() {
   const map = {};
   const emptyColors = () => { const o = {}; COLORS.forEach(c => o[c] = 0); return o; };
-  const emptyAdjust = () => { const o = {}; COLORS.forEach(c => o[c] = 0); return o; };
 
   seamstresses.forEach(s => {
     map[s.id] = {
       fio: s.fio,
       inByColor: emptyColors(),
       outByColor: emptyColors(),
-      adjustByColor: emptyAdjust()
+      adjustByColor: emptyColors()
     };
   });
 
@@ -1276,18 +1294,23 @@ function getSummaryData() {
         fio: s ? s.fio : (e.seamstress_name || '— удалена —'),
         inByColor: emptyColors(),
         outByColor: emptyColors(),
-        adjustByColor: emptyAdjust()
+        adjustByColor: emptyColors()
       };
     }
-    const items = entryItems(e);
-    items.forEach(it => {
+    if (e.operation === 'Корректировка') {
+      entryAdjust(e).forEach(it => {
+        const c = colorLabel(it.color);
+        if (!(c in map[key].adjustByColor)) map[key].adjustByColor[c] = 0;
+        map[key].adjustByColor[c] += it.qty;
+      });
+      return;
+    }
+    entryItems(e).forEach(it => {
       const c = colorLabel(it.color);
       if (!(c in map[key].inByColor)) map[key].inByColor[c] = 0;
       if (!(c in map[key].outByColor)) map[key].outByColor[c] = 0;
-      if (!(c in map[key].adjustByColor)) map[key].adjustByColor[c] = 0;
       if (e.operation === 'Привёз') map[key].inByColor[c] += it.qty;
       else if (e.operation === 'Забрал') map[key].outByColor[c] += it.qty;
-      else if (e.operation === 'Корректировка') map[key].adjustByColor[c] += it.qty;
     });
   });
 
@@ -1387,16 +1410,17 @@ function renderSummary() {
           : `<span class="muted">0</span><div class="speed-sub">неделя ${lastWeek.index + 1}</div>`)
       : '<span class="muted">—</span>';
 
-    // Если по швее есть корректировки — покажем значок
     let adjustBadge = '';
-    if (totalAdj !== 0) {
-      adjustBadge = ` <span style="font-size:11px; color:#8e44ad;" title="Есть корректировки">⚙</span>`;
+    if (Math.abs(totalAdj) > 0.0001) {
+      const sign = totalAdj > 0 ? '+' : '';
+      adjustBadge = `<div style="font-size:11px; color:#8e44ad; margin-top:2px;" title="Сумма корректировок">⚙ ${sign}${Math.round(totalAdj * 100) / 100} кат.</div>`;
     }
 
     const tr = document.createElement('tr');
     tr.innerHTML = `
       <td>
-        ${escapeHtml(it.fio)}${adjustBadge}
+        ${escapeHtml(it.fio)}
+        ${adjustBadge}
         <div style="margin-top:6px;">
           <button class="btn-adjust" data-action="adjust" data-id="${it.id}">⚙ Корректировать</button>
         </div>
@@ -1410,7 +1434,6 @@ function renderSummary() {
     tbody.appendChild(tr);
   });
 
-  // Обработчики кнопок "Корректировать"
   tbody.querySelectorAll('[data-action="adjust"]').forEach(btn => {
     btn.addEventListener('click', () => {
       openAdjustModal(btn.dataset.id);
@@ -1422,7 +1445,6 @@ function renderSummary() {
 function openAdjustModal(seamstressId) {
   const s = findSeamstressById(seamstressId);
   if (!s) {
-    // швея удалена, но записи остались — корректировка невозможна
     alert('Эту швею уже нет в базе. Корректировка доступна только для швей из справочника.');
     return;
   }
@@ -1431,8 +1453,7 @@ function openAdjustModal(seamstressId) {
 
   const map = getSummaryData();
   const data = map[seamstressId] || {
-    fio: s.fio,
-    inByColor: {}, outByColor: {}, adjustByColor: {}
+    fio: s.fio, inByColor: {}, outByColor: {}, adjustByColor: {}
   };
   const lpc = lentsPerCatRounded() || 1;
 
@@ -1450,12 +1471,28 @@ function openAdjustModal(seamstressId) {
     const row = document.createElement('div');
     row.className = 'adjust-row';
     row.dataset.color = c;
+    row.dataset.currentRest = String(currentRest);
     row.innerHTML = `
       <span class="color-badge ${colorClass(c)}">${c}</span>
-      <span class="current">Текущий остаток: <b>${Math.round(currentRest * 100) / 100}</b> кат.</span>
-      <input type="number" step="0.01" placeholder="новое значение" data-adjust-input>
+      <span class="current">Текущий: <b>${Math.round(currentRest * 100) / 100}</b> кат.</span>
+      <input type="number" step="0.01" min="0" placeholder="новое значение" data-adjust-input>
+      <span class="preview" data-preview></span>
     `;
     rowsEl.appendChild(row);
+  });
+
+  // Обновление предпросмотра при вводе
+  rowsEl.querySelectorAll('[data-adjust-input]').forEach(inp => {
+    inp.addEventListener('input', () => {
+      const row = inp.closest('.adjust-row');
+      const cur = parseFloat(row.dataset.currentRest);
+      const val = parseFloat(inp.value);
+      const prev = row.querySelector('[data-preview]');
+      if (isNaN(val) || val < 0) { prev.textContent = ''; return; }
+      const delta = Math.round((val - cur) * 100) / 100;
+      if (Math.abs(delta) < 0.005) { prev.textContent = 'без изменений'; return; }
+      prev.textContent = `изменение: ${delta > 0 ? '+' : ''}${delta} кат.`;
+    });
   });
 
   document.getElementById('adjustComment').value = '';
@@ -1486,12 +1523,12 @@ document.getElementById('adjustSaveBtn').addEventListener('click', async () => {
   };
   const lpc = lentsPerCatRounded() || 1;
 
-  const items = [];
+  const adjust = [];
   document.querySelectorAll('#adjustRows .adjust-row').forEach(row => {
     const color = row.dataset.color;
     const inp = row.querySelector('[data-adjust-input]');
     const valStr = inp.value.trim();
-    if (valStr === '') return; // не меняем
+    if (valStr === '') return;
     const newRest = parseFloat(valStr);
     if (isNaN(newRest) || newRest < 0) return;
 
@@ -1500,11 +1537,11 @@ document.getElementById('adjustSaveBtn').addEventListener('click', async () => {
     const adj = data.adjustByColor[color] || 0;
     const currentRest = Math.max(0, inC - outL / lpc + adj);
     const delta = Math.round((newRest - currentRest) * 100) / 100;
-    if (Math.abs(delta) < 0.005) return; // без изменений
-    items.push({ color, qty: delta });
+    if (Math.abs(delta) < 0.005) return;
+    adjust.push({ color, qty: delta });
   });
 
-  if (items.length === 0) {
+  if (adjust.length === 0) {
     alert('Не указано ни одного изменения. Введи новое значение хотя бы по одному цвету.');
     return;
   }
@@ -1518,7 +1555,8 @@ document.getElementById('adjustSaveBtn').addEventListener('click', async () => {
     seamstress_name: s.fio,
     seamstress_address: s.address || '',
     operation: 'Корректировка',
-    items,
+    items: [],
+    adjust,
     comment
   };
 
@@ -1593,6 +1631,7 @@ document.getElementById('entryForm').addEventListener('submit', async e => {
     seamstress_address: s ? (s.address || '') : '',
     operation,
     items,
+    adjust: [],
     comment
   };
 
